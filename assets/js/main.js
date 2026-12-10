@@ -166,7 +166,7 @@
   var hours = $('[data-hours]');
   if (hours) {
     var now = new Date(), wd = now.getDay(), mins = now.getHours() * 60 + now.getMinutes();
-    var sched = { 1: [480, 990], 2: [480, 990], 3: [480, 990], 4: [480, 990], 5: [480, 990], 6: [540, 780] };
+    var sched = { 1: [540, 1020], 2: [540, 1020], 3: [540, 1020], 4: [540, 1020], 5: [540, 1020] };
     var row = $('[data-day~="' + wd + '"]', hours); if (row) row.classList.add('today');
     var s = sched[wd], open = s && mins >= s[0] && mins < s[1];
     var badge = $('.open-now');
@@ -215,7 +215,7 @@
 
   /* ---------- preselect service from ?sherbimi= ---------- */
   var q = (w.location.search.match(/sherbimi=([a-z]+)/) || [])[1];
-  var map = { auditim: 'Auditim', kontabilitet: 'Kontabilitet', tatime: 'Tatime', pagat: 'Pagat', keshillim: 'Këshillim' };
+  var map = { auditim: 'Auditim', kontabilitet: 'Kontabilitet', tatime: 'Tatime', keshillim: 'Këshillim' };
   if (q && map[q]) { var cb = $('input[name=topic][value="' + map[q] + '"]'); if (cb) cb.checked = true; }
 
   /* ---------- footer year ---------- */

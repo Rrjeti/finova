@@ -4,8 +4,8 @@
   "lang": "sq",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#0B1E62",
-  "theme_color": "#0B1E62",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
   "icons": [
     {
       "src": "images/favicon.svg",
