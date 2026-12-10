@@ -727,8 +727,9 @@ def page_contact():
       <div class="c-list" data-stagger=".1">{items}</div>
     </div>
     <div class="intro-pop" style="--d:.35s">
-      <!-- Për të marrë mesazhet direkt në email, krijoni një formë falas në formspree.io dhe vendosni URL-në në data-endpoint -->
-      <form id="contact-form" class="form" data-endpoint="" novalidate>
+      <!-- Mesazhet dërgohen përmes Formspree (formspree.io) te email-i i Finova-s -->
+      <form id="contact-form" class="form" action="https://formspree.io/f/mdezabey" method="POST" data-endpoint="https://formspree.io/f/mdezabey" novalidate>
+        <input type="hidden" name="_subject" value="Kërkesë e re nga uebfaqja finova-ks.com">
         <div><h2>Na dërgoni një mesazh</h2><p class="fine" style="margin-top:6px">Fushat me * janë të detyrueshme.</p></div>
         <fieldset class="topics"><legend>Për çfarë keni nevojë?</legend>{topics}</fieldset>
         <div class="fields">

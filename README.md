@@ -20,10 +20,14 @@ Add `data-reveal="up|down|left|right|zoom|blur|flip|tilt|mask|wipe"` to any elem
 Headings with `data-split` animate word by word. `data-stagger=".1"` on a parent staggers its children.
 `data-parallax=".1"` moves an element with scroll; `data-count="320"` counts a number up.
 
-### Before going live — replace placeholders
-- `SITE`, `PHONE`, `GEO` (office coordinates) and `SOCIAL` links at the top of `tools/build.py`
-- Testimonials on the home page (use real ones, with permission)
-- Team names/photos on `rreth-nesh.html`
-- Contact form: create a free form at formspree.io and put its URL in `data-endpoint`
-  on `#contact-form` (otherwise the form opens the visitor's email app)
-- Have the privacy policy reviewed legally
+### Contact form
+The form on `kontakt.html` posts to Formspree (`https://formspree.io/f/mdezabey`).
+Messages arrive in the inbox of the Formspree account owner. To change it, edit the
+`action` / `data-endpoint` URL on `#contact-form` in `tools/build.py` and rebuild.
+
+### Still to add when the client provides it
+- `SOCIAL` links at the top of `tools/build.py` (icons stay hidden while empty)
+- Team photos/bios and real office photos on `rreth-nesh.html`
+- Testimonials (only with written permission)
+- If the final domain is not `finova-ks.com`, change `SITE` in `tools/build.py` and rebuild
+- Legal review of the privacy policy
