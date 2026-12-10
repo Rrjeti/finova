@@ -230,7 +230,7 @@ def header(active):
   <nav aria-label="Menuja mobile">{dlinks}<a href="privatesia.html">Privatësia<small>05</small></a></nav>
   <div class="drawer-foot">
     <a class="btn" href="kontakt.html">Na kontaktoni {ARROW}</a>
-    <a class="btn btn--glass" href="tel:{PHONE_RAW}">{ic("phone")} {PHONE}</a>
+    <a class="btn btn--ghost" href="tel:{PHONE_RAW}">{ic("phone")} {PHONE}</a>
   </div>
 </div>
 '''
@@ -282,19 +282,19 @@ def cta(title="Gati për një bilanc që barazohet?", text="Na tregoni për bizn
   <div class="wrap">
     <div class="cta" data-reveal="mask">
       <div class="stack">
-        <span class="eyebrow eyebrow--dark">Na kontaktoni</span>
+        <span class="eyebrow">Na kontaktoni</span>
         <h2 data-split>{title}</h2>
         <p class="lead">{text}</p>
         <div class="cta-actions">
           <a class="btn" href="kontakt.html">Kërkoni ofertë {ARROW}</a>
-          <a class="btn btn--glass" href="tel:{PHONE_RAW}">{ic("phone")} {PHONE}</a>
+          <a class="btn btn--ghost" href="tel:{PHONE_RAW}">{ic("phone")} {PHONE}</a>
         </div>
       </div>
       <div class="seal" aria-hidden="true">
         <svg viewBox="0 0 200 200"><defs><path id="sealPath" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs>
-          <circle cx="100" cy="100" r="96" fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.25)"/>
-          <text fill="#fff" font-size="13" font-weight="600" letter-spacing="5"><textPath href="#sealPath">AUDITIM · KONTABILITET · TATIME · KËSHILLIM ·</textPath></text></svg>
-        <div class="mid glass"><span><b>{EXPERIENCE}+</b>vite<br>përvojë</span></div>
+          <circle cx="100" cy="100" r="96" fill="#fff" stroke="#e4e4e0"/>
+          <text fill="#141414" font-size="12" font-weight="600"><textPath href="#sealPath" textLength="484" lengthAdjust="spacing">AUDITIM  •  KONTABILITET  •  TATIME  •  KËSHILLIM  •</textPath></text></svg>
+        <div class="mid"><span><b>{EXPERIENCE}+</b>vite<br>përvojë</span></div>
       </div>
     </div>
   </div>
@@ -367,7 +367,7 @@ def page_index():
         ("users", "Partnerët, drejtpërdrejt", "Punoni direkt me partnerët e auditimit, jo me ndërmjetës."),
         ("lock", "Konfidencialitet", "Të dhënat financiare trajtohen me konfidencialitet të plotë dhe sipas kërkesave etike."),
         ("target", f"{EXPERIENCE}+ vite përvojë", "Ekip profesional me përvojë në tregti, prodhim, ndërtim, shërbime, OJQ dhe institucione publike.")])
-    cal = "".join(f'''<div class="cal-item glass" data-reveal="up"><div class="day"><b>{d}</b><span>{m}</span></div><h3>{t}</h3><p>{x}</p></div>''' for d, m, t, x in [
+    cal = "".join(f'''<div class="cal-item" data-reveal="up"><div class="day"><b>{d}</b><span>{m}</span></div><h3>{t}</h3><p>{x}</p></div>''' for d, m, t, x in [
         ("15", "çdo muaj", "Tatimi në paga & Trusti", "Deri më 15 të muajit pasues."),
         ("20", "çdo muaj", "Deklarata e TVSH-së", "Deri më 20 të muajit pasues."),
         ("15", "pas tremujorit", "Këstet tremujore", "Afati orientues: deri më 15 të muajit pas tremujorit."),
@@ -502,15 +502,15 @@ def page_index():
   </div>
 </section>
 
-<section class="section section--navy on-dark">
+<section class="section section--soft">
   <div class="wrap" style="position:relative;display:grid;gap:44px">
     <div class="head head--split">
-      <div><span class="eyebrow eyebrow--dark" data-reveal="up">Kalendari tatimor</span>
+      <div><span class="eyebrow" data-reveal="up">Kalendari tatimor</span>
         <h2 data-split>Afatet që nuk duhet t’i harroni</h2></div>
-      <div class="countdown glass" data-reveal="up" data-deadline-day="20">{ic("clock",20)}<span>TVSH-ja e radhës (<span data-deadline-date>20</span>) pas <b>–</b></span></div>
+      <div class="countdown" data-reveal="up" data-deadline-day="20">{ic("clock",20)}<span>TVSH-ja e radhës (<span data-deadline-date>20</span>) pas <b>–</b></span></div>
     </div>
     <div class="cal" data-stagger=".1">{cal}</div>
-    <p style="font-size:13px;color:rgba(255,255,255,.55)" data-reveal="up">Afatet janë orientuese. Për rastin tuaj specifik, ju njoftojmë ne paraprakisht.</p>
+    <p class="muted" style="font-size:13px" data-reveal="up">Afatet janë orientuese. Për rastin tuaj specifik, ju njoftojmë ne paraprakisht.</p>
   </div>
 </section>
 
