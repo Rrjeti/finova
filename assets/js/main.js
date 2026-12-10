@@ -187,21 +187,36 @@
   var form = $('#contact-form');
   if (form) {
     var done = $('#form-done');
+    var errBox = $('#form-error');
+    var showErr = function (msg) { if (errBox) { errBox.textContent = msg; errBox.hidden = false; } else { alert(msg); } };
     form.addEventListener('submit', function (e) {
       e.preventDefault();
+      if (errBox) errBox.hidden = true;
       if (!form.checkValidity()) { form.reportValidity(); return; }
-      if (form.website && form.website.value) return; // honeypot
-      var data = new FormData(form), endpoint = form.getAttribute('data-endpoint');
+      var data = new FormData(form), endpoint = form.getAttribute('data-endpoint') || form.getAttribute('action');
       var sendBtn = $('button[type=submit]', form);
       var ok = function () { form.hidden = true; done.hidden = false; done.focus(); };
       if (endpoint) {
+        var topics = data.getAll('topic');
+        data.delete('topic'); data.append('sherbimi', topics.join(', ') || '-');
+        data.append('faqja', w.location.href);
         sendBtn.disabled = true; sendBtn.firstChild.textContent = 'Duke dërguar… ';
         fetch(endpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' } })
-          .then(function (r) { if (!r.ok) throw 0; ok(); form.reset(); })
-          .catch(function () { alert('Mesazhi nuk u dërgua. Ju lutem na shkruani në info@finova-ks.com ose na telefononi.'); })
+          .then(function (r) {
+            return r.json().catch(function () { return {}; }).then(function (j) {
+              if (r.ok) { ok(); form.reset(); return; }
+              var msg = (j.errors && j.errors.length) ? j.errors.map(function (x) { return x.message; }).join(' ') : (j.error || ('Gabim ' + r.status));
+              showErr('Mesazhi nuk u dërgua (' + msg + '). Ju lutem provoni përsëri ose na shkruani në info@finova-ks.com.');
+            });
+          })
+          .catch(function () {
+            /* request blocked (offline, ad-blocker, opened from a file): send it as a normal form post instead */
+            form.setAttribute('action', endpoint); form.setAttribute('method', 'POST');
+            HTMLFormElement.prototype.submit.call(form);
+          })
           .finally(function () { sendBtn.disabled = false; sendBtn.firstChild.textContent = 'Dërgo mesazhin '; });
       } else {
-        /* no form service configured yet: open the visitor's email app with the message filled in */
+        /* no form service configured: open the visitor's email app with the message filled in */
         var topic = data.getAll('topic').join(', ') || 'Pyetje';
         var body = 'Emri: ' + data.get('name') + '\nKompania: ' + (data.get('company') || '-') + '\nEmail: ' + data.get('email') +
           '\nTelefoni: ' + (data.get('phone') || '-') + '\nShërbimi: ' + topic + '\n\n' + data.get('message');

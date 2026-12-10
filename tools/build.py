@@ -13,6 +13,9 @@ import json, os, html as H
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 # ------------------------------------------------------------------ site data
+import hashlib as _h, pathlib as _pl
+_R=_pl.Path(__file__).resolve().parent.parent
+ASSET_V=_h.md5((_R/"assets/css/style.css").read_bytes()+(_R/"assets/js/main.js").read_bytes()).hexdigest()[:8]
 SITE = "https://finova-ks.com"          # <- change if the domain is different
 NAME = "Finova"
 LEGAL_NAME = "FINOVA L.L.C."
@@ -200,9 +203,9 @@ def head(title, desc, path, ld=(), page_type="WebPage", preload=None, noindex=Fa
 <link rel="manifest" href="site.webmanifest">
 <link rel="preload" href="assets/fonts/poppins-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/poppins-400.woff2" as="font" type="font/woff2" crossorigin>
-{pre}<link rel="stylesheet" href="assets/css/style.css">
+{pre}<link rel="stylesheet" href="assets/css/style.css?v={ASSET_V}">
 <script>document.documentElement.className='js'</script>
-<script src="assets/js/main.js" defer></script>
+<script src="assets/js/main.js?v={ASSET_V}" defer></script>
 <script type="application/ld+json">{ld_json}</script>
 </head>
 <body>
@@ -739,7 +742,8 @@ def page_contact():
           <label class="field">Telefoni<input name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+383"></label>
           <label class="field full">Mesazhi *<textarea name="message" rows="4" placeholder="Na tregoni shkurt për biznesin tuaj dhe çfarë ju duhet." required></textarea></label>
         </div>
-        <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+        <label class="hp" aria-hidden="true">Mos e plotësoni<input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label>
+        <p id="form-error" class="form-error" role="alert" hidden></p>
         <p class="fine">Të dhënat tuaja trajtohen me konfidencialitet të plotë. Shih <a href="privatesia.html">politikën e privatësisë</a>.</p>
         <button class="btn" type="submit">Dërgo mesazhin {ARROW}</button>
       </form>
