@@ -1,6 +1,9 @@
 /* Finova — interactions & scroll animations (no dependencies) */
 (function () {
   'use strict';
+  /* Always open pages at the top (no restored scroll position from a previous visit) */
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  if (!location.hash) { window.scrollTo(0, 0); window.addEventListener('load', function () { window.scrollTo(0, 0); }); }
   var d = document, w = window, root = d.documentElement;
   var $ = function (s, c) { return (c || d).querySelector(s); };
   var $$ = function (s, c) { return Array.prototype.slice.call((c || d).querySelectorAll(s)); };

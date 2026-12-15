@@ -387,7 +387,7 @@ def page_index():
     <div class="hero-copy">
       <span class="eyebrow intro" style="--d:.05s">Fin + Nova · Auditim &amp; Kontabilitet</span>
       <h1 class="intro" style="--d:.15s">Financa,<br>e lexuar <span class="accent underline">ndryshe.</span></h1>
-      <p class="lead intro" style="--d:.3s;max-width:540px">Auditim, kontabilitet dhe këshillim tatimor në Prishtinë, për bizneset që duan numra të qartë dhe vendime të sigurta.</p>
+      <p class="lead intro" style="--d:.3s;max-width:540px">Auditim, kontabilitet dhe këshillim tatimor, për bizneset që duan numra të qartë dhe vendime të sigurta.</p>
       <div class="hero-actions intro" style="--d:.45s">
         <a class="btn" href="kontakt.html">Na kontaktoni {ARROW}</a>
         <a class="btn btn--ghost" href="sherbimet.html">Shërbimet tona</a>
@@ -635,7 +635,7 @@ def page_about():
       </div>
     </div>
     <div class="pill-photo intro-pop" style="--d:.3s;min-height:420px">
-      {img("team", "Zyra e Finova", "(max-width: 1080px) 100vw, 45vw", eager=True)}
+      {img("accountant", "Kontabiliste e Finova duke analizuar pasqyrat financiare në zyrë", "(max-width: 1080px) 100vw, 45vw", eager=True)}
       <div class="glass"><b>Prishtinë · Kosovë</b><span style="font-size:14px;opacity:.85">{STREET}</span></div>
     </div>
   </div>
