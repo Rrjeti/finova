@@ -401,8 +401,6 @@ def page_index():
     <div class="scene intro-pop" style="--d:.3s" aria-hidden="true">
       <div data-depth=".4" style="position:absolute;inset:0">
         <div class="core">
-          <div class="core-head"><span class="core-chip">{ic("up",12)} +12%</span></div>
-          <div class="core-num">€ 218,420</div>
           <svg class="chart" viewBox="0 0 300 110" preserveAspectRatio="none">
             <defs><linearGradient id="gArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#27E39A" stop-opacity=".45"/><stop offset="1" stop-color="#27E39A" stop-opacity="0"/></linearGradient></defs>
             <path class="area" d="M0,95 C30,90 45,70 75,72 S120,50 150,55 S200,30 225,34 S270,12 300,8 L300,110 L0,110 Z"/>
@@ -441,7 +439,7 @@ def page_index():
 <section class="section" id="rreth" style="padding-top:60px">
   <div class="wrap split">
     <div class="photo-stack" data-reveal="up">
-      <div class="main">{img("team", "Zyra e Finova në Prishtinë", "(max-width: 820px) 100vw, 50vw")}</div>
+      <div class="main">{img("calc", "Kontabiliste e Finova duke rakorduar llogaritë", "(max-width: 820px) 100vw, 50vw")}</div>
       <div class="badge"><b>KKRF</b>Auditorë ligjorë<br>të licencuar</div>
       <div class="note glass-light">
         <small>NJË DETAJ. DY KUPTIME.</small>

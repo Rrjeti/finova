@@ -725,3 +725,17 @@ html,body{overflow-x:clip}
 @media (max-width:760px){
   .mbar{background:rgba(255,255,255,.62);border-color:rgba(255,255,255,.85);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%)}
 }
+
+/* Logo in black; the dot on the i stays green (set in the SVG) */
+.logo,.site-header .logo,.site-footer .logo{color:var(--ink)}
+/* Hero card: graph only, larger */
+@media (min-width:601px){
+  .scene .core{inset:20% 10%;padding:28px 26px 24px;gap:18px;justify-content:flex-end}
+  .scene .core .chart{flex:1 1 auto;min-height:150px}
+  .scene .core .bars{height:72px}
+}
+@media (max-width:600px){
+  .scene .core{inset:16% 4% 26%;justify-content:flex-end}
+  .fc-2{bottom:21%;right:0}
+  .fc-3{bottom:0;left:0}
+}
